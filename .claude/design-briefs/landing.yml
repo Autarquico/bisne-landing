@@ -35,7 +35,7 @@ layout:
 copy:
   title: "bisne. · Una app para llevar tu negocio"   # <title> y og:title
   descriptor: "Tu negocio. Más fácil."   # eslogan oficial, en la cabecera tras el logo
-  message: "Una app para llevar tu negocio."
+  message: "La app para llevar tu negocio."
   cta: "¿Te interesa? Háblanos"
 
 typography:
