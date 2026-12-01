@@ -77,6 +77,15 @@ export async function abrir(b) {
   else mostrarAviso();
 }
 
+/* Apertura directa del formulario corto de contacto (enlaces «Contacto» de los legales). */
+export async function abrirFormulario(b) {
+  boton = b;
+  ctaInicial = ctaInicial || b.textContent;
+  preparado = preparado || preparar();
+  await preparado;
+  planB(null);
+}
+
 /* ---------- estados ---------- */
 
 function mostrar(nombre, foco) {

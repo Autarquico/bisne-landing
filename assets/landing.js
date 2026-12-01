@@ -142,12 +142,12 @@
   if (!hablanos) return;
   const botones = document.querySelectorAll('[data-abrir-chat]');
   let modulo = null;
-  const abrir = async () => {
+  const abrir = async (metodo = 'abrir') => {
     if (hablanos.getAttribute('aria-busy') === 'true') return;
     botones.forEach((b) => b.setAttribute('aria-busy', 'true'));
     try {
       modulo = modulo || await import('/assets/conv.js');
-      await modulo.abrir(hablanos);
+      await modulo[metodo](hablanos);
     } catch (e) {
       const alternativa = document.querySelector('.sin-js');
       alternativa.classList.add('es-fallo');
@@ -157,5 +157,8 @@
       botones.forEach((b) => b.removeAttribute('aria-busy'));
     }
   };
-  botones.forEach((b) => b.addEventListener('click', abrir));
+  botones.forEach((b) => b.addEventListener('click', () => abrir()));
+
+  // Enlaces «Contacto» de los legales: /#contacto abre directo el formulario corto.
+  if (location.hash === '#contacto') abrir('abrirFormulario');
 })();
