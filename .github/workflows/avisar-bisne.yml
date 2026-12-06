@@ -1,0 +1,34 @@
+###############################################################################
+# Avisa al CI de Autarquico/bisne de cada push a main, con el SHA exacto, para que
+# corra solo Landing E2E contra esta revisión (sustituye al cron nocturno de bisne).
+# Solo en push a main: los PR (también de forks) nunca ven el secreto.
+# Secreto del repositorio:
+#   BISNE_DISPATCH_TOKEN  fine-grained PAT, solo Autarquico/bisne, Contents: read/write
+###############################################################################
+
+name: Avisar a bisne
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  avisar:
+    name: Avisar a bisne
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: repository_dispatch landing
+        env:
+          GH_TOKEN: ${{ secrets.BISNE_DISPATCH_TOKEN }}
+          SHA: ${{ github.sha }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::falta el secreto BISNE_DISPATCH_TOKEN"
+            exit 1
+          fi
+          gh api repos/Autarquico/bisne/dispatches \
+            -f event_type=landing -f "client_payload[ref]=$SHA"
+          echo "aviso enviado a bisne con ref $SHA"
