@@ -160,5 +160,7 @@
   botones.forEach((b) => b.addEventListener('click', () => abrir()));
 
   // Enlaces «Contacto» de los legales: /#contacto abre directo el formulario corto.
+  // «Crear cuenta» de app.bisne.es: /#hablanos abre la conversación, como pulsar «Háblanos».
   if (location.hash === '#contacto') abrir('abrirFormulario');
+  if (location.hash === '#hablanos') abrir();
 })();
